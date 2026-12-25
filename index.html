@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Sweeney and Brennan family tree</title>
+<meta name="claude:search" content="An interactive family tree, or pedigree chart, for the Sweeney and Brennan families of County Sligo, Ireland. Tap a person to read what is known about them, how sure it is and which records it came from. Includes a timeline, records still to find and sources. Styled as an illustrated landscape with yellow sky and green hills.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Young+Serif&display=swap">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#f5c93a,#2c1a30);--sun:light-dark(#fbe08a,#4a2c4c);--far:light-dark(#b7a33c,#3c3a4a);--mid:light-dark(#5f8a45,#28493c);--field:light-dark(#3f7348,#1d3d31);--land:light-dark(#1c4535,#10291f);
+--ink:light-dark(#17261d,#f7eed9);--card:light-dark(#fffdf4,#3d2742);--paper:light-dark(#fffdf4,#1d1220);--plum:light-dark(#6b1f56,#f5c93a);--onplum:light-dark(#fff,#2c1a30);--branch:light-dark(#4a3420,#c9a98a);--rule:light-dark(#17261d2e,#f7eed92e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.yr{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px;line-height:1.2}
+p{margin:0;max-width:66ch}a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+.band{padding:clamp(36px,5vw,68px) max(16px,calc((100vw - 1200px)/2),4vw)}
+#top{position:relative;background:var(--sky);padding-top:clamp(20px,3vw,36px);padding-bottom:30px;overflow:hidden}
+#top>*{position:relative}#top>svg{position:absolute;left:0;bottom:0;width:100%;height:62%}
+header{display:grid;gap:10px;margin-bottom:22px}
+.sides{display:none;gap:8px;margin-bottom:16px}.sides button{flex:1;min-height:44px;border:2px solid var(--ink);border-radius:99px;background:none;font-weight:600}
+.sides [aria-pressed=true]{background:var(--ink);color:var(--sky)}
+#tree{position:relative}#tree svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#tree path{fill:none;stroke:var(--branch);stroke-linecap:round}
+.p{position:absolute;translate:-50% 0;height:94px;padding:6px 4px;border:2px solid transparent;border-radius:12px;background:var(--card);box-shadow:0 3px 0 #0003;font-size:13px;line-height:1.22;display:grid;align-content:center;justify-items:center;text-align:center;transition:translate .15s}
+.p:hover{translate:-50% -3px}.p b{font-size:14.5px;line-height:1.12}.p i{font-style:normal;font-weight:600;color:var(--plum)}
+.p.probable{border:2px dashed var(--branch)}.p.possible{border:2px dotted var(--branch)}
+.p.find{background:none;border:2px dashed var(--ink);box-shadow:none}
+.p[aria-pressed=true]{background:var(--plum);color:var(--onplum);border-color:var(--plum)}.p[aria-pressed=true] i{color:inherit}
+.wed{position:absolute;translate:-50% -50%;background:var(--ink);color:var(--sky);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:600;white-space:nowrap}
+#who{background:var(--land);color:#fdf6e0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px clamp(28px,5vw,72px);scroll-margin-top:0}
+#who :focus-visible{outline-color:#f5c93a}
+#who .main{display:grid;gap:16px;align-content:start}#who .lead{font-size:18px}
+.tag{justify-self:start;background:#f5c93a;color:#17261d;border-radius:99px;padding:4px 13px;font-weight:700;font-size:14px}
+dl{margin:0;display:grid}dl div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid #fdf6e03d}dt{opacity:.8}dd{margin:0;font-weight:600}
+.rel{display:flex;flex-wrap:wrap;gap:8px}.rel button{min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid #fdf6e08c;background:none}.rel button:hover{background:#fdf6e01f}
+#time ol{list-style:none;margin:28px 0 0;padding:0;columns:2;column-gap:clamp(28px,5vw,72px)}
+#time li{break-inside:avoid;border-top:1px solid var(--rule)}
+#time button{width:100%;min-height:60px;display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:14px;align-items:baseline;text-align:start;background:none;border:0;padding:15px 0}
+#time button:hover span:last-child{text-decoration:underline;text-underline-offset:3px}.yr{font-size:21px;color:var(--plum)}
+#next{background:var(--sky)}#next p.intro{margin:12px 0 26px}
+.recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.recs article{background:var(--card);border-radius:14px;padding:22px;display:grid;gap:8px;align-content:start}.recs strong{color:var(--plum)}
+.go{display:inline-grid;place-items:center;min-height:48px;padding:0 22px;margin-top:22px;border-radius:99px;background:var(--plum);color:var(--onplum);font-weight:700;text-decoration:none}
+#src ul{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 clamp(28px,5vw,72px)}#src li{border-top:1px solid var(--rule);padding:14px 0}#src li a,#src li b{font-weight:700}
+footer{background:var(--land);color:#fdf6e0;padding-block:26px!important}
+@media(max-width:760px){#who{grid-template-columns:minmax(0,1fr)}#time ol{columns:1}}
+@media(max-width:640px){.sides{display:flex}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<section id="top" class="band">
+<svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle cx="930" cy="150" r="105" fill="var(--sun)"/>
+<path fill="var(--far)" d="M0 250C120 210 190 205 300 215C360 150 400 128 440 126L640 122C690 124 720 170 790 205C920 190 1060 170 1200 215V420H0Z"/>
+<path fill="#0001" d="M440 126L640 122C690 124 720 170 790 205C740 200 700 190 660 160C600 150 500 150 440 126Z"/>
+<path fill="var(--mid)" d="M0 300C200 235 380 262 560 285S960 225 1200 280V420H0Z"/>
+<g fill="none" stroke="var(--land)" stroke-opacity=".38" stroke-width="3"><path d="M120 268C150 300 160 330 150 372M330 262C340 290 380 320 390 350M760 278C740 305 750 330 720 360M980 256C1010 290 1000 320 1040 350M150 318C250 300 300 305 372 312M745 312C840 295 920 300 1005 304"/></g>
+<path fill="var(--field)" d="M0 345C260 300 460 350 640 345S1000 300 1200 338V420H0Z"/>
+<g transform="translate(1010 283)"><path fill="#fffdf4" d="M0 18H74V48H0Z"/><path fill="#0002" d="M50 18H74V48H50Z"/><path fill="#a8813a" d="M-6 20L8 0H66L80 20Z"/><path fill="#fffdf4" d="M12-9H20V4H12ZM54-9H62V4H54Z"/><path fill="#a3282c" d="M32 28H42V48H32Z"/><path fill="#27404a" d="M12 28H22V37H12ZM54 28H64V37H54Z"/></g>
+<path fill="var(--land)" d="M0 392C300 352 520 396 760 386S1080 362 1200 380V421H0Z"/>
+</svg>
+<header><h1>Sweeney and Brennan family tree</h1><p>Edward Sweeney and Catherine Brennan married near Tubbercurry, Co. Sligo, in 1909. Choose anyone to see what's known and how sure it is.</p></header>
+<div class="sides" role="group" aria-label="Side of the family"><button id="s0" data-s="0">Edward's side</button><button id="s1" data-s="1">Catherine's side</button></div>
+<div id="tree"></div>
+</section>
+<section id="who" class="band" aria-live="polite"></section>
+<section id="time" class="band"><h2>From Achonry and Carrowntober, 1820 to 1963</h2><ol></ol></section>
+<section id="next" class="band"><h2>Three records would settle the open questions</h2><p class="intro">All three should be free to view on the Irish civil records site, under the Tobercurry district.</p><div class="recs"></div><a class="go" href="https://www.irishgenealogy.ie/search">Search irishgenealogy.ie</a></section>
+<section id="src" class="band"><h2>Where this comes from</h2><ul></ul></section>
+<footer class="band"><p>Last updated <span id="upd"></span>. Living relatives are left out on purpose.</p></footer>
+<script src="family.js"></script>
+<script>
+{
+const F=window.FAMILY,P=F.people,$=s=>document.querySelector(s);
+const word={strong:'Strong evidence',probable:'Probable',possible:'Possible',find:'Not found yet'},short={strong:'',probable:'Probable',possible:'Possible',find:'To find'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),full=id=>`${P[id].first} ${P[id].last}`;
+const childOf=id=>Object.keys(P).filter(k=>P[k].father===id||P[k].mother===id);
+const [A,B]=F.couple;let sel=A,side=0;
+const H=94,gap=46,step=H+gap;
+
+function draw(){
+  const box=$('#tree'),W=box.clientWidth,one=matchMedia('(max-width:640px)').matches;if(!W)return;
+  const roots=one?[F.couple[side]]:F.couple,pos={};let leaf=0,deep=0;
+  const place=(id,d)=>{deep=Math.max(deep,d);const up=[P[id].father,P[id].mother].filter(k=>P[k]);
+    const xs=up.map(k=>place(k,d+1));const x=xs.length?xs.reduce((a,b)=>a+b)/xs.length:leaf+++.5;pos[id]={x,d};return x};
+  roots.forEach(r=>place(r,0));
+  const col=W/leaf,w=Math.min(col-6,132),top=d=>(deep-d)*step;
+  for(const k in pos){pos[k].x*=col;pos[k].y=top(pos[k].d)}
+  if(one){pos[A]={x:W*.24,y:top(0)};pos[B]={x:W*.76,y:top(0)}}
+  const kids=F.children,cw=Math.min(W/kids.length,170),ky=top(0)+step;
+  kids.forEach((k,i)=>pos[k]={x:W/2+(i-(kids.length-1)/2)*cw,y:ky});
+  const dash={strong:'',probable:'9 8',possible:'1 9',find:'1 9'};let lines='';
+  for(const k in pos)for(const u of[P[k].father,P[k].mother])if(pos[u]){const a=pos[k],b=pos[u],y=b.y+H,m=(a.y+y)/2;
+    lines+=`<path stroke-width="${a.y===top(0)?6:4}" stroke-dasharray="${dash[P[u].level]}" d="M${a.x} ${a.y+4}C${a.x} ${m} ${b.x} ${m} ${b.x} ${y-3}"/>`}
+  const mid=(pos[A].x+pos[B].x)/2,my=top(0)+H/2;
+  lines+=`<path stroke-width="6" d="M${pos[A].x} ${my}H${pos[B].x}"/>`;
+  for(const k of kids)lines+=`<path stroke-width="5" d="M${mid} ${my}C${mid} ${ky-6} ${pos[k].x} ${my+30} ${pos[k].x} ${ky+4}"/>`;
+  box.style.height=ky+H+'px';
+  box.innerHTML=`<svg aria-hidden="true">${lines}</svg><span class="wed" style="left:${mid}px;top:${my}px">${one?'1909':'Married 1909'}</span>`+
+    Object.keys(pos).sort((a,b)=>pos[a].y-pos[b].y||pos[a].x-pos[b].x).map(k=>{const p=P[k];
+      return `<button class="p ${p.level}" data-p="${k}" aria-pressed="${k===sel}" style="left:${pos[k].x}px;top:${pos[k].y}px;width:${F.couple.includes(k)||kids.includes(k)?Math.min(one?W*.36:150,cw-8,150):w}px"><b>${esc(p.first)}<br>${esc(p.last)}</b>${p.years?`<span>${esc(p.years)}</span>`:''}${short[p.level]?`<i>${short[p.level]}</i>`:''}</button>`}).join('');
+  $('#s0').ariaPressed=side===0;$('#s1').ariaPressed=side===1;
+}
+function show(){
+  const p=P[sel],isKid=F.children.includes(sel),ch=F.couple.includes(sel)?F.children:childOf(sel);
+  const rel=[...(isKid?F.couple:[p.father,p.mother]),F.couple.includes(sel)?F.couple.find(k=>k!==sel):null,...ch].filter(k=>P[k]);
+  const role=k=>ch.includes(k)?'child':F.couple.includes(k)&&!isKid?'spouse':'parent';
+  const f=[...(p.facts||[])];if(p.place)f.push(['Lived at',p.place]);if(p.kin)f.push(p.kin);
+  $('#who').innerHTML=`<div class="main"><span class="tag">${word[p.level]}</span><h2>${esc(full(sel))}</h2><p class="lead">${esc(p.story)}</p>${p.doubt?`<p><b>Still open:</b> ${esc(p.doubt)}</p>`:''}
+  <div class="rel">${rel.map(k=>`<button data-p="${k}">${esc(full(k))}, ${role(k)}</button>`).join('')}</div></div>
+  <div><dl>${f.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}${p.src.length?`<div><dt>Records</dt><dd>${p.src.map(s=>{const x=F.sources[s];return x.u?`<a href="${esc(x.u)}">${esc(x.t)}</a>`:esc(x.t)}).join('<br>')}</dd></div>`:''}</dl></div>`;
+}
+const sideOf=id=>{const up=k=>k===id||(P[k]&&[P[k].father,P[k].mother].some(x=>x&&up(x)));return up(A)?0:up(B)?1:side};
+function pick(id,scroll){if(!P[id])return;sel=id;side=sideOf(id);draw();show();if(scroll){history.replaceState(null,'','#'+id);$('#who').scrollIntoView()}}
+
+$('#time ol').innerHTML=F.events.map(([y,t,k])=>`<li><button data-p="${k}"><span class="yr">${esc(y)}</span><span>${esc(t)}</span></button></li>`).join('');
+$('.recs').innerHTML=F.next.map(([t,d,w])=>`<article><h3>${esc(t)}</h3><strong>${esc(d)}</strong><p>${esc(w)}</p></article>`).join('');
+$('#src ul').innerHTML=Object.values(F.sources).map(s=>`<li>${s.u?`<a href="${esc(s.u)}">${esc(s.t)}</a>`:`<b>${esc(s.t)}</b>`}<p>${esc(s.note)}</p></li>`).join('');
+$('#upd').textContent=F.updated;
+document.addEventListener('click',e=>{const p=e.target.closest('[data-p]'),s=e.target.closest('[data-s]');if(p)pick(p.dataset.p,true);if(s){side=+s.dataset.s;draw()}});
+addEventListener('hashchange',()=>pick(location.hash.slice(1),true));
+pick(P[location.hash.slice(1)]?location.hash.slice(1):A,false);
+let last=0;const ro=new ResizeObserver(()=>{const w=$('#tree').clientWidth;if(w!==last){last=w;draw()}});ro.observe($('#tree'));
+}
+</script></body></html>
